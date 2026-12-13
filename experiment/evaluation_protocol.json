@@ -1,0 +1,16 @@
+{
+  "scope": "Additional metric and analysis definitions fixed before any formal test inference; no changes to the training protocol",
+  "surface": "Four-neighbour erosion, including image-border pixels; Euclidean pixel distance to the opposite surface",
+  "95HD": "95th percentile of pooled bidirectional surface distances, linear interpolation",
+  "ASD": "Mean of pooled bidirectional surface distances; symmetric and weighted by the number of surface pixels (ASSD convention)",
+  "empty_prediction": "Dice and IoU zero if exactly one mask is empty. Both distances use grid diagonal sqrt(223^2+223^2), approximately 315.37 pixels. Report counts explicitly.",
+  "empty_both": "DSC=IoU=1, distances=0",
+  "main_contrast": "Paired report minus fixed neutral text, with identical initialized architecture",
+  "primary_metric": "DSC",
+  "seed_aggregation": "Compute every image metric for each run; average metrics across seeds, not masks, before patient cluster inference. Report run-level mean and sample standard deviation (ddof=1).",
+  "bootstrap": "10000 paired resamples of patient/duplicate groups, seed 20261209. Report image-weighted and group-macro differences separately. A group is resampled with all its images.",
+  "inferential_test": "Two-sided binomial sign test of the three-seed-average patient-macro DSC difference; discard exact numerical ties within 1e-12. H0: probability of a positive nonzero patient difference is one half. This tests directional consistency, not the mean difference.",
+  "multiplicity": "One prespecified primary DSC contrast. Other metrics and breakdowns are descriptive; no claims of significance for uncorrected secondary contrasts.",
+  "uncertainty_limit": "Patient bootstrap conditions on the fixed split and three trained models per condition. It does not integrate all training or dataset-selection uncertainty.",
+  "case_figure_rule": "Use seed 17 only (fixed in advance); show cases nearest the 10th, 50th and 90th percentiles of per-image paired-minus-neutral DSC. Do not select only improvements."
+}

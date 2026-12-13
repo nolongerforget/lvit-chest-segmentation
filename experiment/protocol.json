@@ -1,0 +1,39 @@
+{
+  "project": "Effect of correctly paired author-provided text on QaTa-COV19 segmentation",
+  "version": 1,
+  "dataset": "QaTa-COV19 public images and LViT structured text annotations",
+  "manifest": "prepared/manifest.csv",
+  "split_seed": 20261209,
+  "test_policy": "No test performance until all registered formal weights are frozen. No test-driven tuning.",
+  "text_origin": "Author-added structured descriptions, not hospital free-text reports; annotations were checked against masks by the original authors.",
+  "conditions": ["neutral", "paired"],
+  "neutral_definition": "Identical network with the same fixed text: A chest X-ray image. No case report information at any stage.",
+  "paired_definition": "Correct case text at training, validation and test. No mismatched-text condition.",
+  "optimizer": "Adam, betas=(0.9,0.999), weight_decay=0",
+  "loss": "Equal positive/negative BCE plus squared soft Dice; computed in float32",
+  "batch_size": 4,
+  "effective_batch_size": 8,
+  "augmentation": "Contrast 0.9-1.1, brightness -0.05 to 0.05, Gaussian noise SD 0.01. No geometric flips/rotations.",
+  "scheduler": "ReduceLROnPlateau on validation group-macro DSC: factor 0.5, patience 8, threshold 0.0001, min_lr 0.000003",
+  "pilot": {
+    "seed": 101,
+    "learning_rates": [0.0003, 0.0001],
+    "max_epochs": 8,
+    "selection": "Choose the single common learning rate with the largest mean best validation group-macro DSC across BOTH conditions; ties choose 0.0003. Never select by the paired-minus-neutral gap."
+  },
+  "formal": {
+    "seeds": [17, 29, 43],
+    "max_epochs": 120,
+    "min_epochs": 60,
+    "early_stop_patience": 25,
+    "checkpoint": "Highest validation group-macro DSC; ties retain earlier checkpoint. Same rule for both conditions."
+  },
+  "evaluation": {
+    "threshold": 0.5,
+    "postprocessing": "none",
+    "metrics": ["DSC", "IoU", "95HD", "ASD"],
+    "primary_reporting": "Per-image metric means, mean and sample SD across the three seeds; additionally group-macro scores",
+    "uncertainty": "Paired patient/duplicate-group bootstrap, fixed seed 20261209, 10000 replicates, averaging the three seed predictions' per-case scores before resampling groups",
+    "distance_units": "pixels at 224x224, not millimetres"
+  }
+}

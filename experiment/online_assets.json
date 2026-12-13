@@ -1,0 +1,59 @@
+{
+  "downloads": {
+    "raw/QaTa-COV19-mirror.zip": {
+      "url": "https://huggingface.co/datasets/TahaKoleilat/MedCLIPSeg/resolve/b52c8f576b60f3687b8acc7a08fa45080163ee79/Covid19.zip?download=true",
+      "sha256": "0c1abf2eb28504e412c7be63b4534b11dc9997287f750c5ba9a40c83ddbe0981",
+      "bytes": 221546919
+    },
+    "raw/text/Test_text_for_Covid19.xlsx": {
+      "drive_id": "1XaD7U3ZJAnVdg7WO9AFUAkBrRqDEamub",
+      "sha256": "031c858e1e80b00a5cb99cf33d9ed7adf0edaf9eec7e517ed5ac23a68c5059f6"
+    },
+    "raw/text/Train_ID_for_Covid19.xlsx": {
+      "drive_id": "1YbJoozbbqWFnJgsoqPw-Pvqyi0col1HL",
+      "sha256": "f904331c368ddf9e773b8239efd659fab1152952beb2624f57a2841eda994468"
+    },
+    "raw/text/Train_Val_text_for_Covid19.xlsx": {
+      "drive_id": "14RWeP3e4sKmgkzeGxKzFKc3C9XFyQ2Lr",
+      "sha256": "fa292d8837d0e55cd4b3fe0cb367614045cb3d30de19b08bf0f62e1148db10a9"
+    },
+    "raw/text/Val_ID_for_Covid19.xlsx": {
+      "drive_id": "1EURgnb5dRF43gxcIEXlpp7el_rK2f6PP",
+      "sha256": "559b0af19134b6ec0b389326e507648c2c38de97d7ec9fd2412e8aef7990df30"
+    }
+  },
+  "bert_downloads": {
+    "pretrained/bert/config.json": {
+      "url": "https://huggingface.co/google-bert/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/config.json?download=true",
+      "sha256": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+      "bytes": 570
+    },
+    "pretrained/bert/tokenizer_config.json": {
+      "url": "https://huggingface.co/google-bert/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/tokenizer_config.json?download=true",
+      "sha256": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+      "bytes": 48
+    },
+    "pretrained/bert/tokenizer.json": {
+      "url": "https://huggingface.co/google-bert/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/tokenizer.json?download=true",
+      "sha256": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+      "bytes": 466062
+    },
+    "pretrained/bert/vocab.txt": {
+      "url": "https://huggingface.co/google-bert/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/vocab.txt?download=true",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "bytes": 231508
+    },
+    "pretrained/bert/model.safetensors": {
+      "url": "https://huggingface.co/google-bert/bert-base-uncased/resolve/86b5e0934494bd15c9632b12f734a8a67f723594/model.safetensors?download=true",
+      "sha256": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+      "bytes": 440449768
+    }
+  },
+  "prepared_sha256": {
+    "prepared/images.npy": "de41de9021234501578e4647ba9fba052ceefa313132314211ec40ae0ff4af0a",
+    "prepared/masks.npy": "8d71efde275fc1ceab910b3d23fea1650431cb40226d646f0acbbe50998690d5",
+    "prepared/manifest.csv": "56aa3fb9a729f08b2dbfd17742d4d444f6ecfcd43b4e6d76329cd61afb168d0b",
+    "prepared/texts.json": "2f091a4937ad7ff1757b1237cfe027cb36cbc01e759e4fdd7d28dd16fa9019a9",
+    "prepared/audit.json": "55b7e41e47b71f2009c4dcaa26864b65ee7247159939a520fb10e8cb07de3c6d"
+  }
+}
